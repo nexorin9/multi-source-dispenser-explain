@@ -1,0 +1,83 @@
+# 抗菌药分级目录示例（脱敏合成；覆盖非限制 / 限制 / 特殊使用 三档）
+version: "v2024.AB"
+last_updated: "2024-02-20T00:00:00Z"
+rules:
+  - drug_code: "<EXAMPLE_DRUG_019>"
+    drug_name: "<EXAMPLE_AMPLEX_S>"
+    reimburse_class: "乙类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+    antibiotic_class: "非限制"
+
+  - drug_code: "<EXAMPLE_DRUG_020>"
+    drug_name: "<EXAMPLE_AMPLEX_T>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_013>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_INFECT_001>"]
+    antibiotic_class: "非限制"
+
+  - drug_code: "<EXAMPLE_DRUG_021>"
+    drug_name: "<EXAMPLE_AMPLEX_U>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_014>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_INFECT_002>"]
+    antibiotic_class: "限制"
+
+  - drug_code: "<EXAMPLE_DRUG_022>"
+    drug_name: "<EXAMPLE_AMPLEX_V>"
+    reimburse_class: "乙类"
+    hospital_level: "三级"
+    indication_limit: ["<EXAMPLE_INDICATION_015>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_INFECT_003>"]
+    antibiotic_class: "特殊使用"
+
+  - drug_code: "<EXAMPLE_DRUG_023>"
+    drug_name: "<EXAMPLE_AMPLEX_W>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+    antibiotic_class: "非限制"
+
+  - drug_code: "<EXAMPLE_DRUG_024>"
+    drug_name: "<EXAMPLE_AMPLEX_X>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_016>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_INFECT_001>"]
+    antibiotic_class: "限制"
+
+  - drug_code: "<EXAMPLE_DRUG_025>"
+    drug_name: "<EXAMPLE_AMPLEX_Y>"
+    reimburse_class: "乙类"
+    hospital_level: "三级"
+    indication_limit: ["<EXAMPLE_INDICATION_017>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_INFECT_004>"]
+    antibiotic_class: "特殊使用"
+
+  - drug_code: "<EXAMPLE_DRUG_026>"
+    drug_name: "<EXAMPLE_AMPLEX_Z>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+    antibiotic_class: "非限制"
+
+  - drug_code: "<EXAMPLE_DRUG_027>"
+    drug_name: "<EXAMPLE_AMPLEX_AA>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_018>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_INFECT_005>"]
+    antibiotic_class: "限制"
+
+  - drug_code: "<EXAMPLE_DRUG_028>"
+    drug_name: "<EXAMPLE_AMPLEX_AB>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+    antibiotic_class: "非限制"

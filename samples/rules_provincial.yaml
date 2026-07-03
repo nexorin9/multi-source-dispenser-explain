@@ -1,0 +1,74 @@
+# 省级补充目录示例（脱敏合成；与国家目录存在字段口径冲突用于验证 task 7/20）
+# 同药品与国家目录版本号不同：v2024.Q1 用于触发 baseline diff 量化验收
+version: "v2024.Q1"
+last_updated: "2024-03-01T00:00:00Z"
+rules:
+  - drug_code: "<EXAMPLE_DRUG_001>"
+    drug_name: "<EXAMPLE_AMPLEX_A>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: ["<EXAMPLE_INDICATION_PROV_001>"]
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_002>"
+    drug_name: "<EXAMPLE_AMPLEX_B>"
+    reimburse_class: "乙类"
+    hospital_level: "二级"
+    indication_limit: ["<EXAMPLE_INDICATION_001>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_005>"]
+
+  - drug_code: "<EXAMPLE_DRUG_003>"
+    drug_name: "<EXAMPLE_AMPLEX_C>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_002>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_001>"]
+
+  - drug_code: "<EXAMPLE_DRUG_005>"
+    drug_name: "<EXAMPLE_AMPLEX_E>"
+    reimburse_class: "乙类"
+    hospital_level: "三级"
+    indication_limit: ["<EXAMPLE_INDICATION_003>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_003>"]
+
+  - drug_code: "<EXAMPLE_DRUG_011>"
+    drug_name: "<EXAMPLE_AMPLEX_K>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_007>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_006>"]
+
+  - drug_code: "<EXAMPLE_DRUG_012>"
+    drug_name: "<EXAMPLE_AMPLEX_L>"
+    reimburse_class: "自费"
+    hospital_level: "三级"
+    indication_limit: ["<EXAMPLE_INDICATION_008>"]
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_013>"
+    drug_name: "<EXAMPLE_AMPLEX_M>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_009>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_007>"]
+
+  - drug_code: "<EXAMPLE_DRUG_014>"
+    drug_name: "<EXAMPLE_AMPLEX_N>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_015>"
+    drug_name: "<EXAMPLE_AMPLEX_O>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_016>"
+    drug_name: "<EXAMPLE_AMPLEX_P>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_011>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_009>"]

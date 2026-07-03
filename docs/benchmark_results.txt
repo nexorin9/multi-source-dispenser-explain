@@ -1,0 +1,255 @@
+
+--- run at 2026-07-03T15:21:38Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 1.045916ms
+P50 latency    : 792ns
+P75 latency    : 875ns
+P95 latency    : 2.627µs
+P99 latency    : 4.333µs
+max latency    : 12.375µs
+HeapAlloc      : 1 MB
+HeapSys        : 3 MB
+heap_peak      : 3 MB
+total allocs   : 15702
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:22:03Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 977.292µs
+P50 latency    : 791ns
+P75 latency    : 833ns
+P95 latency    : 2.752µs
+P99 latency    : 3.417µs
+max latency    : 10.542µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15700
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:22:09Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 1.0125ms
+P50 latency    : 792ns
+P75 latency    : 834ns
+P95 latency    : 2.836µs
+P99 latency    : 3.625µs
+max latency    : 11.209µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:23:13Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 963.459µs
+P50 latency    : 791ns
+P75 latency    : 833ns
+P95 latency    : 2.71µs
+P99 latency    : 3.125µs
+max latency    : 10.5µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15697
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:27:29Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 925.958µs
+P50 latency    : 750ns
+P75 latency    : 792ns
+P95 latency    : 2.344µs
+P99 latency    : 2.834µs
+max latency    : 6.584µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:27:34Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 940.916µs
+P50 latency    : 750ns
+P75 latency    : 792ns
+P95 latency    : 2.506µs
+P99 latency    : 3.292µs
+max latency    : 8.208µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15697
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:27:36Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 917.5µs
+P50 latency    : 750ns
+P75 latency    : 792ns
+P95 latency    : 2.465µs
+P99 latency    : 2.875µs
+max latency    : 6.958µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:28:44Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 945.625µs
+P50 latency    : 750ns
+P75 latency    : 833ns
+P95 latency    : 2.544µs
+P99 latency    : 3.333µs
+max latency    : 8.458µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:35:50Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 964.417µs
+P50 latency    : 791ns
+P75 latency    : 833ns
+P95 latency    : 2.462µs
+P99 latency    : 3.167µs
+max latency    : 14.875µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:38:40Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 962.958µs
+P50 latency    : 750ns
+P75 latency    : 802ns
+P95 latency    : 2.667µs
+P99 latency    : 3.666µs
+max latency    : 5.708µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:52:16Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 942.875µs
+P50 latency    : 750ns
+P75 latency    : 833ns
+P95 latency    : 2.584µs
+P99 latency    : 3µs
+max latency    : 13.292µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T15:58:03Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 984.583µs
+P50 latency    : 792ns
+P75 latency    : 833ns
+P95 latency    : 2.791µs
+P99 latency    : 3.125µs
+max latency    : 12.25µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T16:04:34Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 989.792µs
+P50 latency    : 791ns
+P75 latency    : 833ns
+P95 latency    : 2.794µs
+P99 latency    : 3.625µs
+max latency    : 11.083µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T16:05:27Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 976.709µs
+P50 latency    : 792ns
+P75 latency    : 834ns
+P95 latency    : 2.552µs
+P99 latency    : 3.166µs
+max latency    : 11.667µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)
+
+--- run at 2026-07-03T16:07:03Z ---
+records        : 1000
+failed_decisions: 0
+loop_total     : 974.458µs
+P50 latency    : 791ns
+P75 latency    : 834ns
+P95 latency    : 2.791µs
+P99 latency    : 3.25µs
+max latency    : 11.333µs
+HeapAlloc      : 1 MB
+HeapSys        : 7 MB
+heap_peak      : 7 MB
+total allocs   : 15701
+p95_budget     : 3s
+mem_budget     : 300 MB
+verdict        : PASS (P95 ≤ 3s AND heap ≤ 300MB AND no empty decisions)

@@ -1,0 +1,126 @@
+# samples/dept_hierarchy.yaml
+# Department → clinical-specialty-tag table consumed by
+# internal/align/specialty.go (M2 deep-dive segment C, task 17).
+#
+# Each row maps a 开方科室 name (taken verbatim from the dispense
+# record's dept field) to a tag set.  Rules typically write their
+# 限专科 clause in terms of tags, not raw dept names, so the resolver
+# (SpecialtyResolve) can bridge "心血管内科" and "心内科康复" via a
+# shared parent tag (e.g. <TAG_心血管内科>).
+#
+# All dept names + tags use <EXAMPLE_*> / <TAG_*> placeholders to
+# avoid simulating real clinical terms (反拟真).  This fixture ships
+# with 18 rows covering the dominant wards a 三级综合医院 摆药台
+# 药师 sees on a typical morning (内科系统 6 / 外科系统 5 / 妇儿 3 /
+# 急危重症 2 / 特殊 2).  Adding rows is safe; reordering is safe;
+# the resolver does not depend on row order.
+
+- dept: <EXAMPLE_DEPT_CARDIOVASCULAR>
+  tags:
+    - <TAG_心血管内科>
+    - <TAG_内科>
+  description: 心血管内科 — 主对心血管用药限专科
+
+- dept: <EXAMPLE_DEPT_CARDIOLOGY_REHAB>
+  tags:
+    - <TAG_心血管康复>
+    - <TAG_心血管内科>
+    - <TAG_内科>
+  description: 心内科康复病房 — 共享心血管内科父级标签
+
+- dept: <EXAMPLE_DEPT_RESPIRATORY>
+  tags:
+    - <TAG_呼吸内科>
+    - <TAG_内科>
+  description: 呼吸内科 — 抗菌药与呼吸系统限用
+
+- dept: <EXAMPLE_DEPT_ENDOCRINE>
+  tags:
+    - <TAG_内分泌内科>
+    - <TAG_内科>
+  description: 内分泌内科 — 糖尿病与骨质疏松用药
+
+- dept: <EXAMPLE_DEPT_GASTROENTEROLOGY>
+  tags:
+    - <TAG_消化内科>
+    - <TAG_内科>
+  description: 消化内科 — 抑酸与胃黏膜保护剂
+
+- dept: <EXAMPLE_DEPT_NEPHROLOGY>
+  tags:
+    - <TAG_肾内科>
+    - <TAG_内科>
+    - <TAG_透析>
+  description: 肾内科 — 含透析室，免疫抑制剂与磷结合剂
+
+- dept: <EXAMPLE_DEPT_INTERNIST_GENERAL>
+  tags:
+    - <TAG_普内科>
+    - <TAG_内科>
+  description: 普通内科 — 仅暴露父级 <TAG_内科>
+
+- dept: <EXAMPLE_DEPT_GENERAL_SURGERY>
+  tags:
+    - <TAG_普外科>
+    - <TAG_外科>
+  description: 普通外科 — 围手术期抗菌药
+
+- dept: <EXAMPLE_DEPT_ORTHOPEDICS>
+  tags:
+    - <TAG_骨科>
+    - <TAG_外科>
+  description: 骨科 — 围手术期用药与抗凝
+
+- dept: <EXAMPLE_DEPT_NEUROSURGERY>
+  tags:
+    - <TAG_神经外科>
+    - <TAG_外科>
+    - <TAG_ICU>
+  description: 神经外科 — 兼具外科与 ICU 属性（多标签覆盖）
+
+- dept: <EXAMPLE_DEPT_CARDIOTHORACIC_SURGERY>
+  tags:
+    - <TAG_心胸外科>
+    - <TAG_外科>
+    - <TAG_ICU>
+  description: 心胸外科 — 多标签覆盖，便于心血管/外科双路径
+
+- dept: <EXAMPLE_DEPT_OBSTETRICS>
+  tags:
+    - <TAG_产科>
+    - <TAG_妇产科>
+  description: 产科 — 妊娠期用药限专科
+
+- dept: <EXAMPLE_DEPT_GYNECOLOGY>
+  tags:
+    - <TAG_妇科>
+    - <TAG_妇产科>
+  description: 妇科 — 激素用药限专科
+
+- dept: <EXAMPLE_DEPT_PEDIATRICS>
+  tags:
+    - <TAG_儿科>
+  description: 儿科 — 儿童专用剂型
+
+- dept: <EXAMPLE_DEPT_ICU>
+  tags:
+    - <TAG_ICU>
+  description: 重症医学科 — 限 ICU 使用药物
+
+- dept: <EXAMPLE_DEPT_EMERGENCY>
+  tags:
+    - <TAG_急诊>
+  description: 急诊科 — 抢救用药
+
+- dept: <EXAMPLE_DEPT_TRANSPLANT>
+  tags:
+    - <TAG_移植科>
+    - <TAG_外科>
+    - <TAG_免疫抑制>
+  description: 器官移植科 — 免疫抑制剂限专科
+
+- dept: <EXAMPLE_DEPT_ONCOLOGY>
+  tags:
+    - <TAG_肿瘤内科>
+    - <TAG_内科>
+  description: 肿瘤内科 — 抗肿瘤药与靶向药限专科

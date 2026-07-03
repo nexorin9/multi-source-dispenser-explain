@@ -1,0 +1,63 @@
+# Secrets and local config
+.env
+.env.local
+.env.*.local
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Node / JS
+node_modules/
+.next/
+.nuxt/
+dist/
+build/
+coverage/
+
+# Go
+target/
+
+# Python cache
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime / data / logs (round metadata + outputs)
+data/
+logs/
+tmp/
+temp/
+.cache/
+
+# Out: exclude runtime outputs but keep demo screenshots
+out/*.csv
+out/*.jsonl
+out/*.zip
+out/*.json
+out/scenario_*/
+!out/screenshots/
+out/screenshots/README.md
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Log / temp / backup files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# ChaosForge round metadata (must NOT be published)
+score.json
+progress.txt
+
+# Test artifacts
+*.test
+*.out

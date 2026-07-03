@@ -1,0 +1,36 @@
+# multi-source-dispenser-explain · example configuration
+#
+# Copy to config.yaml and edit the paths to point at your local rule YAML
+# files (samples/rules_*.yaml ship with the repo as synthetic placeholders).
+#
+# All paths are resolved relative to the working directory of the dispense
+# CLI.  Empty path = source intentionally omitted; when fallback_on_missing
+# is true the engine still emits a Decision but marks the source as missing
+# (task 7 / task 21).
+
+sources:
+  national:            ./samples/rules_national.yaml
+  provincial:          ./samples/rules_provincial.yaml
+  hospital_formulary:  ./samples/rules_hospital_formulary.yaml
+  antibiotic:          ./samples/rules_antibiotic.yaml
+
+# 四级优先级顺序：医保 > 院内药事 > 抗菌药 > 限制用药
+# Canonical order is enforced by config.Validate(); do not reorder.
+priority:
+  order:
+    - national
+    - hospital_formulary
+    - antibiotic
+    - provincial
+
+# 缺源时是否仍出裁决。true 时会在裁决理由中显式标注缺失源并上调风险等级。
+fallback_on_missing: true
+
+# SM3 哈希链开关（task 10 / task 34）。on 优先使用 SM3；off 时降级到 SHA-256。
+sm3_enabled: true
+
+# 日志级别：debug | info | warn | error
+log_level: info
+
+# JSON 日志输出（适合采集到 ELK / Loki）
+json_log: false

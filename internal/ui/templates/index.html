@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>multi-source-dispenser-explain · 裁决表</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --c-bg: #fafbfc;
+      --c-fg: #1a1a1a;
+      --c-muted: #6b7280;
+      --c-border: #e5e7eb;
+      --c-red-bg: #fee2e2;
+      --c-red-fg: #991b1b;
+      --c-yellow-bg: #fef3c7;
+      --c-yellow-fg: #92400e;
+      --c-none-bg: #d1fae5;
+      --c-none-fg: #065f46;
+      --c-accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: var(--c-bg);
+      color: var(--c-fg);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .meta { color: var(--c-muted); font-size: 0.85rem; }
+    .summary {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--c-border);
+      background: white;
+    }
+    .pill .dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--c-muted);
+    }
+    .pill.red    .dot { background: var(--c-red-fg); }
+    .pill.yellow .dot { background: var(--c-yellow-fg); }
+    .pill.none   .dot { background: var(--c-none-fg); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--c-border);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--c-muted);
+    }
+    tbody tr:hover { background: #f9fafb; }
+    td.risk { white-space: nowrap; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.red    { background: var(--c-red-bg);    color: var(--c-red-fg); }
+    .badge.yellow { background: var(--c-yellow-bg); color: var(--c-yellow-fg); }
+    .badge.none   { background: var(--c-none-bg);   color: var(--c-none-fg); }
+    .reason { color: #374151; }
+    .versions, .trace {
+      font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--c-muted);
+      max-width: 320px;
+      overflow-wrap: break-word;
+    }
+    .empty {
+      padding: 32px;
+      text-align: center;
+      color: var(--c-muted);
+      background: white;
+      border-radius: 8px;
+      border: 1px dashed var(--c-border);
+    }
+    footer {
+      margin-top: 24px;
+      color: var(--c-muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>multi-source-dispenser-explain · 裁决表</h1>
+      <div class="meta">来源：<code>{{.Source}}</code> · 端口：{{.Port}}</div>
+    </div>
+    <div class="meta">更新时间：{{.Summary.GeneratedAt}}</div>
+  </header>
+
+  {{if .Decisions}}
+  <div class="summary">
+    <span class="pill">合计 <strong>{{.Summary.Total}}</strong></span>
+    <span class="pill red"><span class="dot"></span>红标 {{.Summary.ByRisk.red}}</span>
+    <span class="pill yellow"><span class="dot"></span>黄标 {{.Summary.ByRisk.yellow}}</span>
+    <span class="pill none"><span class="dot"></span>正常 {{.Summary.ByRisk.none}}</span>
+    <span class="pill">裁决路径 {{len .Summary.ByPath}} 类</span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>序号</th>
+        <th>记录 ID</th>
+        <th>药品</th>
+        <th>摆药时间</th>
+        <th>裁决路径</th>
+        <th class="risk">风险</th>
+        <th>理由（中文）</th>
+        <th>规则版本</th>
+        <th>缺源</th>
+        <th>字段血缘</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range $i, $d := .Decisions}}
+      <tr>
+        <td>{{add1 $i}}</td>
+        <td><code>{{$d.RecordID}}</code></td>
+        <td><code>{{$d.DrugCode}}</code></td>
+        <td>{{$d.DispensedAt}}</td>
+        <td>{{$d.Path}}</td>
+        <td class="risk"><span class="badge {{$d.RiskLevel}}">{{$d.RiskLevel}}</span></td>
+        <td class="reason">{{$d.ReasonZh}}</td>
+        <td class="versions">{{range $d.RuleVersions}}<code>{{.}}</code><br>{{end}}</td>
+        <td class="versions">{{range $d.MissingSources}}<code>{{.}}</code> {{end}}{{if not $d.MissingSources}}-{{end}}</td>
+        <td class="trace">{{range $d.FieldTrace}}<code>{{.Source}}.{{.Field}}={{.Value}}</code>{{if .IsCritical}}*{{end}}<br>{{end}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <div class="empty">
+    暂无裁决数据。请先运行 <code>disp evaluate --config config.example.yaml --dispenses samples/dispenses.csv --out out</code>，
+    然后刷新本页。
+  </div>
+  {{end}}
+
+  <footer>
+    <div>multi-source-dispenser-explain · 仅供 demo / 教学使用；所有 identifier 为 <code>&lt;EXAMPLE_*&gt;</code> 占位符。</div>
+  </footer>
+</body>
+</html>

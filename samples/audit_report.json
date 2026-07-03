@@ -1,0 +1,67 @@
+{
+  "generated_at": "regenerated-by-integration_test.go",
+  "project": "multi-source-dispenser-explain",
+  "sources": [
+    {
+      "source": "national",
+      "version": "2024.1",
+      "rule_count": 10,
+      "covered_paths": [
+        "jia",
+        "limit_hospital",
+        "limit_indication",
+        "yi",
+        "zifei"
+      ],
+      "last_updated": "2024-01-15T00:00:00Z",
+      "unique_indications": 6,
+      "unique_specialties": 4
+    },
+    {
+      "source": "provincial",
+      "version": "2024.Q1",
+      "rule_count": 10,
+      "covered_paths": [
+        "jia",
+        "limit_hospital",
+        "limit_indication",
+        "yi",
+        "zifei"
+      ],
+      "last_updated": "2024-03-01T00:00:00Z",
+      "unique_indications": 8,
+      "unique_specialties": 6
+    },
+    {
+      "source": "hospital_formulary",
+      "version": "2024.H1",
+      "rule_count": 10,
+      "covered_paths": [
+        "jia",
+        "limit_hospital",
+        "limit_indication",
+        "yi",
+        "zifei"
+      ],
+      "last_updated": "2024-04-10T00:00:00Z",
+      "unique_indications": 5,
+      "unique_specialties": 5
+    },
+    {
+      "source": "antibiotic",
+      "version": "2024.AB",
+      "rule_count": 10,
+      "covered_paths": [
+        "jia",
+        "limit_hospital",
+        "limit_indication",
+        "yi"
+      ],
+      "last_updated": "2024-02-20T00:00:00Z",
+      "unique_indications": 6,
+      "unique_specialties": 5
+    }
+  ],
+  "total_rules": 40,
+  "source_count": 4
+}

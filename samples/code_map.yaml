@@ -1,0 +1,99 @@
+# 院内码 ↔ 国家码 双向映射表（脱敏合成；占位符 <EXAMPLE_*>）
+# 任意看起来像真实药品/批号编码的字段均为占位符，禁止作为真实数据使用
+# 反拟真纪律：见 docs/data_contract.md（task 38）
+#
+# 字段说明：
+#   internal: 院内药事系统编码（院内码）
+#   national: 国家医保目录编码（国家码）
+#   description: 中文短描述，便于维护人员阅读（非裁决输入）
+#
+# 本表至少 20 条；为 task 15 的 CodeMap 抽取 + task 5 的双向 Resolve +
+# 模糊匹配（≥3 字符前缀）兜底 提供 fixture。
+
+- internal: "<EXAMPLE_DRUG_001>"
+  national: "<EXAMPLE_NATIONAL_A01>"
+  description: "甲类示例 A — 院内码↔国家码 精确映射"
+
+- internal: "<EXAMPLE_DRUG_002>"
+  national: "<EXAMPLE_NATIONAL_B02>"
+  description: "乙类示例 B — 院内码↔国家码 精确映射"
+
+- internal: "<EXAMPLE_DRUG_003>"
+  national: "<EXAMPLE_NATIONAL_C03>"
+  description: "乙类示例 C — 含限专科字段"
+
+- internal: "<EXAMPLE_DRUG_004>"
+  national: "<EXAMPLE_NATIONAL_D04>"
+  description: "甲类示例 D — 含限专科字段"
+
+- internal: "<EXAMPLE_DRUG_005>"
+  national: "<EXAMPLE_NATIONAL_E05>"
+  description: "乙类示例 E — 限三级医院"
+
+- internal: "<EXAMPLE_DRUG_006>"
+  national: "<EXAMPLE_NATIONAL_F06>"
+  description: "自费示例 F — 限三级医院"
+
+- internal: "<EXAMPLE_DRUG_007>"
+  national: "<EXAMPLE_NATIONAL_G07>"
+  description: "甲类示例 G — 不限医院级别"
+
+- internal: "<EXAMPLE_DRUG_008>"
+  national: "<EXAMPLE_NATIONAL_H08>"
+  description: "乙类示例 H — 限适应症"
+
+- internal: "<EXAMPLE_DRUG_009>"
+  national: "<EXAMPLE_NATIONAL_I09>"
+  description: "甲类示例 I — 不限医院级别"
+
+- internal: "<EXAMPLE_DRUG_010>"
+  national: "<EXAMPLE_NATIONAL_J10>"
+  description: "乙类示例 J — 限适应症 + 限专科"
+
+- internal: "<EXAMPLE_DRUG_011>"
+  national: "<EXAMPLE_NATIONAL_K11>"
+  description: "甲类示例 K — 用于模糊前缀匹配测试"
+
+- internal: "<EXAMPLE_DRUG_012>"
+  national: "<EXAMPLE_NATIONAL_L12>"
+  description: "乙类示例 L — 用于模糊前缀匹配测试"
+
+- internal: "<EXAMPLE_DRUG_013>"
+  national: "<EXAMPLE_NATIONAL_M13>"
+  description: "自费示例 M — 用于跨编码体系测试"
+
+- internal: "<EXAMPLE_DRUG_014>"
+  national: "<EXAMPLE_NATIONAL_N14>"
+  description: "甲类示例 N — 用于空字符串归零测试"
+
+- internal: "<EXAMPLE_DRUG_015>"
+  national: "<EXAMPLE_NATIONAL_O15>"
+  description: "乙类示例 O — 用于版本号归一测试"
+
+- internal: "<EXAMPLE_DRUG_016>"
+  national: "<EXAMPLE_NATIONAL_P16>"
+  description: "甲类示例 P — 限二级及以上"
+
+- internal: "<EXAMPLE_DRUG_017>"
+  national: "<EXAMPLE_NATIONAL_Q17>"
+  description: "乙类示例 Q — 限二级"
+
+- internal: "<EXAMPLE_DRUG_018>"
+  national: "<EXAMPLE_NATIONAL_R18>"
+  description: "甲类示例 R — 不限"
+
+- internal: "<EXAMPLE_DRUG_019>"
+  national: "<EXAMPLE_NATIONAL_S19>"
+  description: "乙类示例 S — 限适应症 + 限医院级别"
+
+- internal: "<EXAMPLE_DRUG_020>"
+  national: "<EXAMPLE_NATIONAL_T20>"
+  description: "自费示例 T — 限医院级别 + 限适应症"
+
+- internal: "<EXAMPLE_DRUG_021>"
+  national: "<EXAMPLE_NATIONAL_U21>"
+  description: "甲类示例 U — 用于版本号归一测试 (前缀 v)"
+
+- internal: "<EXAMPLE_DRUG_022>"
+  national: "<EXAMPLE_NATIONAL_V22>"
+  description: "乙类示例 V — 用于模糊前缀匹配（前缀 EXAMPLE_DRUG_0）"

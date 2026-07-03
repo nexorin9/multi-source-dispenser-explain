@@ -1,0 +1,73 @@
+# 本院药事目录示例（脱敏合成；部分药品收紧为自费 / 限适应症以触发红标）
+version: "v2024.H1"
+last_updated: "2024-04-10T00:00:00Z"
+rules:
+  - drug_code: "<EXAMPLE_DRUG_001>"
+    drug_name: "<EXAMPLE_AMPLEX_A>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_002>"
+    drug_name: "<EXAMPLE_AMPLEX_B>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_001>"]
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_004>"
+    drug_name: "<EXAMPLE_AMPLEX_D>"
+    reimburse_class: "甲类"
+    hospital_level: "二级及以上"
+    indication_limit: []
+    specialty_limit: ["<EXAMPLE_SPECIALTY_002>"]
+
+  - drug_code: "<EXAMPLE_DRUG_006>"
+    drug_name: "<EXAMPLE_AMPLEX_F>"
+    reimburse_class: "自费"
+    hospital_level: "三级"
+    indication_limit: ["<EXAMPLE_INDICATION_010>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_008>"]
+
+  - drug_code: "<EXAMPLE_DRUG_015>"
+    drug_name: "<EXAMPLE_AMPLEX_O>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_016>"
+    drug_name: "<EXAMPLE_AMPLEX_P>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_011>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_009>"]
+
+  - drug_code: "<EXAMPLE_DRUG_017>"
+    drug_name: "<EXAMPLE_AMPLEX_Q>"
+    reimburse_class: "自费"
+    hospital_level: "三级"
+    indication_limit: []
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_018>"
+    drug_name: "<EXAMPLE_AMPLEX_R>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_012>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_010>"]
+
+  - drug_code: "<EXAMPLE_DRUG_019>"
+    drug_name: "<EXAMPLE_AMPLEX_S>"
+    reimburse_class: "甲类"
+    hospital_level: "不限"
+    indication_limit: []
+    specialty_limit: []
+
+  - drug_code: "<EXAMPLE_DRUG_020>"
+    drug_name: "<EXAMPLE_AMPLEX_T>"
+    reimburse_class: "乙类"
+    hospital_level: "二级及以上"
+    indication_limit: ["<EXAMPLE_INDICATION_013>"]
+    specialty_limit: ["<EXAMPLE_SPECIALTY_011>"]

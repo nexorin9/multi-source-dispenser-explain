@@ -1,0 +1,94 @@
+# samples/indication_tags.yaml
+# Tag table consumed by internal/align/indication.go (M2 deep-dive
+# segment B, task 16).  Each row maps a surface-form indication to a
+# short tag set; the tag-mode matcher intersects tag sets between the
+# rule side and the patient side.
+#
+# All surface forms use <EXAMPLE_*> placeholders to avoid simulating
+# real clinical terms (反拟真).  Tags are short, single-token labels
+# suitable for cross-source rule matching (e.g. provincial 目录 writes
+# "高血压" while the 院内药事目录 writes "高血压病" — both share the
+# <TAG_HYPERTENSION> tag so the matcher can connect them).
+#
+# This fixture ships with 12 entries covering the dominant
+# chronic-disease and inpatient cohorts a 三级综合医院 摆药台 药师
+# would see in a typical morning.  Adding rows is safe; reordering is
+# safe; the matcher does not depend on row order.
+
+- indication: <EXAMPLE_INDICATION_HYPERTENSION>
+  tags:
+    - <TAG_HYPERTENSION>
+    - <TAG_CARDIOVASCULAR>
+    - <TAG_CHRONIC>
+  description: 高血压 / 高血压病 适应症 tag 集合（覆盖省目录与院内目录口径差）
+
+- indication: <EXAMPLE_INDICATION_DIABETES_T2>
+  tags:
+    - <TAG_DIABETES>
+    - <TAG_ENDOCRINE>
+    - <TAG_CHRONIC>
+  description: 2 型糖尿病 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_COPD>
+  tags:
+    - <TAG_RESPIRATORY>
+    - <TAG_CHRONIC>
+  description: 慢性阻塞性肺疾病 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_CHF>
+  tags:
+    - <TAG_HEART_FAILURE>
+    - <TAG_CARDIOVASCULAR>
+    - <TAG_CHRONIC>
+  description: 充血性心力衰竭 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_ATRIAL_FIB>
+  tags:
+    - <TAG_ANTICOAGULATION>
+    - <TAG_CARDIOVASCULAR>
+  description: 心房颤动 / 抗凝适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_POST_MI>
+  tags:
+    - <TAG_ANTICOAGULATION>
+    - <TAG_CARDIOVASCULAR>
+    - <TAG_ACUTE>
+  description: 急性心梗后二级预防 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_PNEUMONIA>
+  tags:
+    - <TAG_RESPIRATORY>
+    - <TAG_ANTIBIOTIC_INDICATED>
+    - <TAG_ACUTE>
+  description: 社区获得性肺炎 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_UTI>
+  tags:
+    - <TAG_URINARY>
+    - <TAG_ANTIBIOTIC_INDICATED>
+    - <TAG_ACUTE>
+  description: 尿路感染 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_DIALYSIS>
+  tags:
+    - <TAG_RENAL>
+    - <TAG_CHRONIC>
+  description: 终末期肾病规律透析 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_TRANSPLANT>
+  tags:
+    - <TAG_IMMUNOSUPPRESSANT>
+    - <TAG_SPECIALTY_ONLY>
+  description: 器官移植术后免疫抑制 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_OSTEOPOROSIS>
+  tags:
+    - <TAG_BONE>
+    - <TAG_CHRONIC>
+  description: 骨质疏松 适应症 tag 集合
+
+- indication: <EXAMPLE_INDICATION_GERD>
+  tags:
+    - <TAG_GASTRO>
+    - <TAG_CHRONIC>
+  description: 胃食管反流病 适应症 tag 集合
